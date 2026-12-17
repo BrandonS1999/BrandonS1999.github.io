@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading desk analyst program</title>
+<meta name="claude:search" content="A 12-week, self-paced sales and trading analyst program that teaches how a sell-side trading floor works, from desk lingo and market math to rates, FX, credit, equities, options and risk. The learner reads lessons, passes quizzes, runs timed mental-math drills, quotes two-way prices in a market-making simulator and uses option, bond and position-sizing calculators. Looks like a clean engineering datasheet with a cobalt title strip and dense panels. Also known as a trading bootcamp, S&amp;T training class or desk onboarding course.">
+<meta name="description" content="A self-paced trading desk analyst program: lessons, quizzes, drills and a market-making simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ecf7);--mut:light-dark(#4a5265,#9aa3bd);
+--pale:light-dark(#eef2ff,#121833);--line:light-dark(#d5dcf0,#232c4d);--co:#1240e0;--cot:light-dark(#1240e0,#7f9bff);
+--up:light-dark(#0a7a43,#3ccf7f);--dn:light-dark(#c4202b,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05}
+h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}h4{font-size:16px}
+p{margin:0 0 .9em;max-width:70ch}a{color:var(--cot)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--co);color:#fff}
+header .wrap{padding-top:28px;padding-bottom:22px}
+header p{color:#dfe6ff;font-size:17px}
+.crumb{color:#c7d3ff;font-size:14px;margin-bottom:14px}.crumb a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{flex:none;padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--pale);color:var(--cot);font-weight:600}
+main .wrap{padding-top:28px;padding-bottom:64px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--pale);border-radius:12px;padding:18px 20px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:40px;font-weight:600;line-height:1}
+.up{color:var(--up)}.dn{color:var(--dn)}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--cot);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7f9bff;outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.5}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--co)}
+.phase{margin-bottom:28px}
+.mods{display:grid;gap:10px}
+.mod{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.mod:hover{border-color:var(--co)}
+.mod .wk{font-family:"Space Grotesk";font-weight:600;color:var(--cot);font-size:14px}
+.tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--cot);white-space:nowrap}
+.tag.done{background:var(--up);color:#fff}
+.lesson h3{margin-top:1.4em}
+.lesson ul{padding-left:1.2em;max-width:70ch}.lesson li{margin-bottom:.4em}
+.terms{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.terms div b{display:block;font-family:"Space Grotesk"}
+.q{margin-bottom:18px}.q p{font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-bottom:6px;font-weight:500}
+.opt.right{border-color:var(--up);background:color-mix(in srgb,var(--up) 14%,var(--bg))}
+.opt.wrong{border-color:var(--dn);background:color-mix(in srgb,var(--dn) 14%,var(--bg))}
+.why{font-size:14px;color:var(--mut);margin-top:4px}
+.drillq{font-family:"Space Grotesk";font-size:clamp(22px,3.4vw,30px);font-weight:600;min-height:2.4em;display:flex;align-items:center}
+.quote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.quote div{background:var(--bg);border-radius:10px;padding:12px 6px}
+.quote b{display:block;font-family:"Space Grotesk";font-size:26px;font-variant-numeric:tabular-nums}
+.chat{background:var(--bg);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px;min-height:76px}
+.chat .who{font-weight:600;color:var(--cot)}
+.day{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 14px}
+.day .t{font-family:"Space Grotesk";font-weight:600;color:var(--cot);padding-top:10px}
+.day .e{border-left:3px solid var(--co);padding:8px 0 10px 14px}
+.day .e b{display:block}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut)}
+footer{border-top:1px solid var(--line)}footer .wrap{padding-top:20px;padding-bottom:40px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.mod{grid-template-columns:48px minmax(0,1fr)}.mod .tag{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="crumb"><a href="../">Home</a> / Trading desk program</div>
+  <h1>Sales &amp; trading analyst program</h1>
+  <p>Twelve weeks built the way a bulge-bracket trading floor trains its new analysts: training class, product rotations, risk, then your own seat. Read the lesson, pass the quiz, run the drill, repeat every day.</p>
+</div></header>
+
+<nav aria-label="Program sections"><div class="wrap">
+  <a href="#desk">Your desk</a>
+  <a href="#curriculum">Curriculum</a>
+  <a href="#drills">Drills</a>
+  <a href="#tools">Tools</a>
+  <a href="#routine">Daily routine</a>
+  <a href="#library">Library</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- ============ DESK (home) ============ -->
+<section data-view="desk">
+  <div class="two">
+    <div>
+      <h2>Your first day on the floor</h2>
+      <p>On a real desk nobody hands you a syllabus. You sit behind a senior trader, you get the lunch order, you listen, and you're expected to learn the products, the math and the language fast enough to be useful in six months. This program compresses that apprenticeship into a structure you can follow alone.</p>
+      <p><b>How to use it:</b> one module a week (two in the denser weeks). Every weekday, do the 90-minute routine: 15 minutes of mental math, 30 minutes of market prep, 30 minutes on the current lesson, 15 minutes in the market-making simulator. The routine is what makes it feel like the job.</p>
+      <div class="row" style="margin:18px 0 26px">
+        <button id="goNext">Continue: next module</button>
+        <button class="ghost" id="goSim">Open the market-making sim</button>
+      </div>
+      <h3>The four phases</h3>
+      <div id="phaseBars"></div>
+    </div>
+    <div class="panel">
+      <h3>Your book</h3>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px">
+        <div><div class="big" id="kMods">0/14</div><div class="small mut">Modules passed</div></div>
+        <div><div class="big" id="kQuiz">–</div><div class="small mut">Average quiz score</div></div>
+        <div><div class="big" id="kMath">–</div><div class="small mut">Best math drill</div></div>
+        <div><div class="big" id="kPnl">–</div><div class="small mut">Best sim P&amp;L</div></div>
+      </div>
+      <h4>What "ready for a seat" looks like</h4>
+      <div id="ready"></div>
+      <p class="note" style="margin-top:12px">Progress is saved in this browser only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRICULUM ============ -->
+<section data-view="curriculum">
+  <h2>Curriculum</h2>
+  <p class="mut">Pass a module by scoring 80% or better on its quiz. Each one ends with a desk task: the thing a senior trader would actually ask you to do.</p>
+  <div id="curList"></div>
+</section>
+
+<!-- ============ MODULE READER ============ -->
+<section data-view="module">
+  <div id="modBody"></div>
+</section>
+
+<!-- ============ DRILLS ============ -->
+<section data-view="drills">
+  <h2>Drills</h2>
+  <p class="mut">Desks test speed because the market doesn't wait. Interviewers at trading firms still run timed arithmetic tests, and on the floor you'll be asked for a P&amp;L or a price in your head while a client is on the line.</p>
+  <div class="two" style="margin-top:20px">
+    <div class="panel" id="sim">
+      <h3>Market-making simulator</h3>
+      <p class="small">You make markets in <b>XYZ</b>. Clients call for a two-way price; you quote a bid and an offer. Some clients know where the stock is going; most don't. Earn the spread, avoid getting picked off, keep your position inside ±50k shares. Size is in thousands of shares.</p>
+      <div class="quote">
+        <div><span class="small mut">Screen mid</span><b id="sMid">–</b></div>
+        <div><span class="small mut">Position</span><b id="sPos">0</b></div>
+        <div><span class="small mut">P&amp;L</span><b id="sPnl">$0</b></div>
+      </div>
+      <div class="chat" id="sChat">Press <b>Open the book</b> to start a 20-call session.</div>
+      <div class="fields">
+        <div><label for="sBid">Your bid</label><input id="sBid" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="sAsk">Your offer</label><input id="sAsk" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="sStart">Open the book</button>
+        <button id="sQuote" disabled>Send quote</button>
+        <button class="ghost" id="sHedge" disabled>Flatten in the market</button>
+      </div>
+      <p class="note" style="margin-top:10px">Max width the client will accept: 0.40. Flattening crosses the street spread (costs 0.10 a share).</p>
+      <div class="scroll" style="margin-top:12px"><table class="stack" id="sBlot"><thead><tr><th>#</th><th>Client</th><th>Your quote</th><th>Trade</th><th class="n">Position</th><th class="n">P&amp;L</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div>
+      <div class="box">
+        <h3>Mental math, 120 seconds</h3>
+        <p class="small mut">Trader arithmetic: products, percentages, basis points, fractions, Treasury 32nds, FX pips and position P&amp;L. Type the answer; a correct one moves on by itself. Desk standard: 40+ is solid, 60+ is strong.</p>
+        <div class="drillq" id="mQ">Ready when you are.</div>
+        <input id="mA" inputmode="decimal" autocomplete="off" placeholder="Answer" disabled aria-label="Answer">
+        <div class="row" style="margin-top:12px;justify-content:space-between">
+          <button id="mStart">Start</button>
+          <button class="ghost" id="mSkip" disabled>Skip</button>
+          <div><span class="big" id="mScore" style="font-size:28px">0</span> <span class="mut small">correct ·</span> <span id="mTime" class="mut small">120s</span></div>
+        </div>
+        <div id="mMiss" class="small" style="margin-top:12px"></div>
+      </div>
+      <div class="box" style="margin-top:16px">
+        <h3>Lingo flashcards</h3>
+        <p class="small mut">Someone shouts this across the desk. What does it mean?</p>
+        <div class="drillq" id="fQ" style="font-size:22px"></div>
+        <div id="fA" class="mut" style="min-height:3em"></div>
+        <div class="row"><button id="fShow">Reveal</button><button class="ghost" id="fNext">Next card</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section data-view="tools">
+  <h2>Desk tools</h2>
+  <p class="mut">The calculators you'll have on your second screen. Use them to check the numbers you estimate in your head first.</p>
+  <div class="grid" style="margin-top:20px">
+    <div class="box">
+      <h3>Option pricer (Black-Scholes)</h3>
+      <div class="fields">
+        <div><label for="oS">Spot</label><input id="oS" value="100" inputmode="decimal"></div>
+        <div><label for="oK">Strike</label><input id="oK" value="100" inputmode="decimal"></div>
+        <div><label for="oT">Days to expiry</label><input id="oT" value="30" inputmode="decimal"></div>
+        <div><label for="oV">Implied vol %</label><input id="oV" value="25" inputmode="decimal"></div>
+        <div><label for="oR">Rate %</label><input id="oR" value="4" inputmode="decimal"></div>
+      </div>
+      <div class="scroll" style="margin-top:14px"><table id="oOut"></table></div>
+      <p class="note">Theta is per calendar day, vega per 1 vol point. Quick check: an at-the-money straddle ≈ 0.8 × spot × vol × √(years).</p>
+    </div>
+    <div class="box">
+      <h3>Bond price, duration, DV01</h3>
+      <div class="fields">
+        <div><label for="bC">Coupon %</label><input id="bC" value="4.25" inputmode="decimal"></div>
+        <div><label for="bY">Yield %</label><input id="bY" value="4.40" inputmode="decimal"></div>
+        <div><label for="bN">Years</label><input id="bN" value="10" inputmode="decimal"></div>
+        <div><label for="bF">Face ($mm)</label><input id="bF" value="10" inputmode="decimal"></div>
+      </div>
+      <div class="scroll" style="margin-top:14px"><table id="bOut"></table></div>
+      <p class="note">Semiannual coupons, priced on a coupon date. DV01 is the dollar change for a 1bp move in yield.</p>
+    </div>
+    <div class="box">
+      <h3>Position sizing</h3>
+      <div class="fields">
+        <div><label for="pL">Risk budget ($)</label><input id="pL" value="250000" inputmode="decimal"></div>
+        <div><label for="pR">Risk per trade %</label><input id="pR" value="2" inputmode="decimal"></div>
+        <div><label for="pE">Entry</label><input id="pE" value="52.40" inputmode="decimal"></div>
+        <div><label for="pS">Stop</label><input id="pS" value="50.90" inputmode="decimal"></div>
+        <div><label for="pT">Target</label><input id="pT" value="56.00" inputmode="decimal"></div>
+      </div>
+      <div class="scroll" style="margin-top:14px"><table id="pOut"></table></div>
+      <p class="note">Size from the stop, never from conviction. If the reward-to-risk is under 2:1, ask why you're taking the trade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTINE ============ -->
+<section data-view="routine">
+  <div class="two">
+    <div>
+      <h2>A day on a New York desk</h2>
+      <p class="mut">Times are Eastern and typical for a cash equities or rates flow desk. Copy the rhythm even if you're studying part-time: prep before the open, focus during the session, review after the close.</p>
+      <div class="day" id="day"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Your morning note</h3>
+        <p class="small">Analysts write a short note before the morning meeting. Fill this in every day before you study; it's the single best habit for thinking like a trader. Saved in this browser.</p>
+        <textarea id="note" spellcheck="true"></textarea>
+        <div class="row" style="margin-top:10px"><button id="noteCopy">Copy</button><button class="ghost" id="noteReset">Reset template</button><span id="noteMsg" class="small mut"></span></div>
+      </div>
+      <div class="box" style="margin-top:16px">
+        <h3>Where to get the morning data, free</h3>
+        <ul class="small" style="padding-left:1.2em;margin:0">
+          <li>Overnight futures, FX and yields: <a href="https://www.cnbc.com/pre-markets/">CNBC pre-markets</a>, <a href="https://www.investing.com/">Investing.com</a></li>
+          <li>Economic calendar: <a href="https://www.bls.gov/schedule/news_release/">BLS release schedule</a>, <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">FOMC calendar</a></li>
+          <li>Treasury yields and curve: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">US Treasury daily rates</a>, <a href="https://fred.stlouisfed.org/">FRED</a></li>
+          <li>Rate expectations: <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html">CME FedWatch</a></li>
+          <li>Company news and filings: <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section data-view="library">
+  <h2>The desk library</h2>
+  <p class="mut">What traders actually hand to new analysts. Read the first two in phase 1, the product books alongside their modules.</p>
+  <div class="scroll"><table class="stack" id="books"><thead><tr><th>Book</th><th>Author</th><th>Why it's on the desk</th><th>When</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:32px">Getting the real seat</h3>
+  <div class="grid">
+    <div class="box"><h4>The path in</h4><p class="small">Most floor hires come through summer analyst internships (applications open the summer before your final college year) or full-time analyst programs. Lateral hires come from smaller banks, prop firms, or adjacent seats like middle-office risk or product control.</p></div>
+    <div class="box"><h4>Licences</h4><p class="small">The firm sponsors these after you join. Expect the SIE plus the Series 57 (securities trader) for trading seats, and the Series 7 and 63 for sales. Studying for the SIE early is allowed without a sponsor and signals seriousness.</p></div>
+    <div class="box"><h4>The interview</h4><p class="small">Expect timed mental math, a market-making or betting game, probability questions, a stock or macro pitch, and "walk me through what happened in markets yesterday." Every module here maps to one of those.</p></div>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">Educational program. Not affiliated with, or endorsed by, any bank. Nothing here is investment advice; the simulator uses made-up prices.</div></footer>
+
+<script>
+{
+/* ---------------- storage ---------------- */
+const KEY='tdp-v1';
+let S={done:{},scores:{},bestMath:0,bestPnl:null,note:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt$=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+
+/* ---------------- curriculum data ---------------- */
+const PHASES=[
+ {n:'Phase 1 · Training class',w:'Weeks 1–3',d:'How the floor works, how traders talk, and the arithmetic you need at speed.'},
+ {n:'Phase 2 · Product rotations',w:'Weeks 4–7',d:'One desk at a time: equities, rates, FX, credit, then options and volatility.'},
+ {n:'Phase 3 · Risk and trading',w:'Weeks 8–10',d:'Making markets, managing a book, and turning macro news into trade ideas.'},
+ {n:'Phase 4 · Your seat',w:'Weeks 11–12',d:'Conduct rules, then the day-to-day of an analyst who adds value.'}
+];
+const M=[
+/* 1 */{p:0,wk:'Week 1',t:'How a trading floor works',goal:'Know who sits where, what each seat does, and how the desk makes money.',
+L:`<p>A bank's trading floor is the <b>sell side</b>: it provides liquidity and products to the <b>buy side</b> (asset managers, hedge funds, pensions, insurers, corporates, central banks). The division is usually called <b>Global Markets</b> or <b>Sales &amp; Trading</b>, split into <b>FICC</b> (fixed income, currencies, commodities) and <b>Equities</b>.</p>
+<h3>The seats</h3>
+<ul><li><b>Sales</b> own client relationships. They take the client's interest ("Fidelity wants to buy 500k of XYZ"), bring it to the trader, and relay the price.</li>
+<li><b>Traders</b> own the risk. A flow trader quotes prices to clients, takes the other side, and manages the resulting position. This is the seat this program trains you for.</li>
+<li><b>Strats / quants</b> build pricing models, risk tools and electronic trading algorithms.</li>
+<li><b>Structurers</b> design bespoke products (structured notes, exotic options) and work with sales and trading to sell and hedge them.</li>
+<li><b>Research</b> publishes views on companies and economies. It is walled off from trading on certain information.</li></ul>
+<h3>How the desk earns</h3>
+<p><b>Agency</b>: the bank works a client's order in the market and charges a commission; it takes no risk. <b>Principal (risk)</b>: the bank becomes the counterparty, buying from the client at its bid and hoping to sell at its offer. Profit comes from the <b>bid-offer spread</b> captured over many trades, minus losses when the market moves against inventory. Since post-2008 rules (the Volcker Rule), banks largely can't run speculative proprietary books: positions must serve client demand, though traders still manage that inventory actively and can "position" ahead of expected flow within limits.</p>
+<h3>Front, middle, back</h3>
+<p><b>Front office</b> (sales, trading, structuring) generates revenue. <b>Middle office</b> (market risk, product control) independently measures risk and verifies daily P&amp;L. <b>Back office</b> (operations) settles trades. Product control will question your P&amp;L every evening; get used to explaining it.</p>`,
+T:[['Sell side','Banks and dealers that make markets and sell products'],['Buy side','Investors who use those markets'],['Flow trading','Market making driven by client orders'],['Principal trade','The bank takes the risk on its own balance sheet'],['Agency trade','The bank executes for a commission, no risk'],['Volcker Rule','Restricts banks from proprietary speculative trading']],
+D:'Write one paragraph describing how a cash equities flow trader made money yesterday: where it came from (spread, commission, position) and what could have lost money.',
+Q:[{q:'A client sells 200k shares to the bank at the bank\'s bid, and the bank holds them. This is:',o:['An agency trade','A principal trade','A research trade','A structured trade'],c:1,x:'The bank is the counterparty and owns the risk.'},
+{q:'Who independently verifies the desk\'s daily P&L?',o:['Sales','Research','Product control (middle office)','The client'],c:2,x:'Middle office provides independent oversight of risk and P&L.'},
+{q:'The main revenue source of a flow market maker is:',o:['Management fees','The bid-offer spread over many trades','Underwriting fees','Interest on deposits'],c:1,x:'Capture spread, minimise adverse moves on inventory.'},
+{q:'FICC stands for:',o:['Futures, Indices, Credit, Cash','Fixed Income, Currencies, Commodities','Foreign Investment and Capital Control','Federal Interest Credit Curve'],c:1,x:'The other half of the floor is Equities.'}]},
+/* 2 */{p:0,wk:'Week 2',t:'Speaking the language',goal:'Quote, take and confirm a price without ambiguity.',
+L:`<p>Trading talk is compressed because it is fast and recorded. Ambiguity costs money, so the language is precise even when it sounds like slang.</p>
+<h3>The two-way price</h3>
+<p>"<b>52.10 at 52.15</b>": the trader will buy at 52.10 (<b>bid</b>) and sell at 52.15 (<b>offer</b> or <b>ask</b>). Once everyone knows the big figure (the <b>handle</b>, here 52), traders just say "<b>10 at 15</b>". "<b>10 bid</b>" alone means only a buyer. "<b>Figure</b>" means the round number, 52.00.</p>
+<h3>Size</h3>
+<p>"<b>10 at 15, 5 by 10</b>": bid for 5 (thousand shares, or million notional in bonds/FX), offer 10. "<b>10 up</b>" means 10 on both sides. Units depend on the desk: shares in hundreds or thousands, bonds and FX in millions ("<b>a yard</b>" = one billion).</p>
+<h3>Dealing</h3>
+<ul><li>"<b>Mine</b>" = I buy at your offer. "<b>Yours</b>" = I sell at your bid. Never say "I'll take it" or "I'll give it"; those words have caused disputes.</li>
+<li><b>Lift the offer</b> = buy aggressively at the ask. <b>Hit the bid</b> = sell at the bid.</li>
+<li>"<b>Done</b>" confirms a trade; after that it is binding. "<b>I'm out</b>" or "<b>off</b>" pulls your price.</li>
+<li><b>Firm</b> = tradeable. <b>Indicative</b> ("indic", "for reference") = not tradeable.</li>
+<li><b>Choice</b>: bid and offer are the same price; the counterparty picks the side.</li></ul>
+<h3>Interest and flow</h3>
+<p>An <b>axe</b> is a desk's real interest to buy or sell something (often to reduce inventory), shown to clients as a reason to trade. An <b>IOI</b> (indication of interest) advertises possible size. A <b>risk price</b> (or principal bid) is a guaranteed price for a whole block, with the bank taking the risk; <b>working</b> the order means executing it over time as agent. <b>Bps</b> ("bips") are hundredths of a percent; FX moves are in <b>pips</b>; Treasuries in <b>32nds</b>.</p>`,
+T:[['Handle / big figure','The leading digits everyone already knows'],['Mine / yours','I buy / I sell, at the quoted price'],['Axe','A desk\'s genuine interest to trade a name'],['Risk price','Guaranteed block price; bank takes the risk'],['Firm vs indic','Tradeable vs reference-only'],['Yard','One billion']],
+D:'Practise out loud: a client asks for a price in 50k of XYZ, screen is 41.18 / 41.20. Give a two-way, have them "hit" you, then confirm the trade with quantity, price and side in one sentence.',
+Q:[{q:'You quote "20 at 25". The client says "yours". What happened?',o:['You bought at .20','You sold at .25','You bought at .25','Nothing yet'],c:0,x:'"Yours" means the client sells to you at your bid.'},
+{q:'"10 at 12, 5 by 20" means:',o:['Bid 10 for 5, offer 12 for 20','Bid 5 for 10, offer 20 for 12','Bid and offer both 20','Bid 12 for 10'],c:0,x:'Prices first, then sizes in the same order: bid size by offer size.'},
+{q:'An "axe" is:',o:['A cancelled trade','A desk\'s real interest to buy or sell a name','A stop-loss','A compliance breach'],c:1,x:'Sales use axes to give clients a reason to trade with the desk.'},
+{q:'Your price is "indicative". Can the client trade on it?',o:['Yes, it\'s binding','No, it\'s reference only','Only if size is small','Only after 4pm'],c:1,x:'Only firm prices can be dealt.'}]},
+/* 3 */{p:0,wk:'Week 3',t:'Market math at speed',goal:'Do the desk\'s everyday arithmetic in your head, quickly and correctly.',
+L:`<p>Traders aren't hired for calculus; they're hired for fast, reliable approximations. A senior trader will say "what's that worth?" mid-conversation and expect an answer in two seconds.</p>
+<h3>The everyday conversions</h3>
+<ul><li><b>Basis points</b>: 1bp = 0.01%. A yield from 4.37% to 4.52% is +15bp.</li>
+<li><b>Eighths</b>: 1/8 = .125, 3/8 = .375, 5/8 = .625, 7/8 = .875. Sixteenths are half of those.</li>
+<li><b>Treasury 32nds</b>: 99-16 = 99 + 16/32 = 99.50. "99-16+" adds 1/64. One 32nd on $10mm face is $3,125.</li>
+<li><b>FX pips</b>: in EURUSD a pip is 0.0001; on 1mm EUR that's $100. 22 pips on 5mm = $11,000.</li></ul>
+<h3>Position P&amp;L</h3>
+<p>P&amp;L = quantity × (exit − entry), sign flipped for shorts. Long 30k at 45.20, mark 45.85: 30,000 × 0.65 = $19,500. Break the multiplication: 30k × .65 = 30k × .5 + 30k × .15 = 15,000 + 4,500.</p>
+<h3>Rules of thumb you'll use daily</h3>
+<ul><li><b>Daily move from vol</b>: annual vol ÷ 16 (≈√252). A stock with 32% implied vol moves about 2% on a typical day.</li>
+<li><b>Bond price change</b> ≈ −duration × yield change. Duration 8, yields +10bp → price ≈ −0.8%.</li>
+<li><b>Rule of 72</b>: years to double ≈ 72 ÷ rate.</li>
+<li><b>Percent moves aren't symmetric</b>: −20% needs +25% to get back.</li></ul>
+<h3>Expected value</h3>
+<p>Desk interviews and real decisions both run on EV. A trade that makes $3 with 40% probability and loses $1 otherwise is worth 0.4 × 3 − 0.6 × 1 = +$0.60. Always ask: what's the payoff, what's the probability, and what's my edge over the price I'm paying?</p>`,
+T:[['bp','0.01 percentage point'],['32nd','1/32 of a point; Treasury tick'],['Pip','0.0001 in most FX pairs'],['√252 ≈ 16','Annual vol to daily move'],['EV','Probability-weighted average payoff']],
+D:'Run the 120-second math drill every day this week. Log your score. Target: 40 by Friday.',
+Q:[{q:'A Treasury is quoted 101-08. In decimal that is:',o:['101.08','101.25','101.80','101.125'],c:1,x:'8/32 = 0.25.'},
+{q:'You are long 4mm EURUSD; it rises 15 pips. P&L?',o:['$600','$4,000','$6,000','$60,000'],c:2,x:'15 pips × $100 per pip per million × 4 = $6,000.'},
+{q:'A stock has 48% implied vol. A typical daily move is about:',o:['0.5%','3%','5%','48%'],c:1,x:'48 / 16 = 3%.'},
+{q:'Bond duration 6, yields fall 25bp. Price change ≈',o:['−1.5%','+1.5%','+0.25%','+6%'],c:1,x:'−6 × −0.25% = +1.5%. Yields down, prices up.'}]},
+/* 4 */{p:1,wk:'Week 4',t:'Equities: cash, blocks and execution',goal:'Understand how stock orders get worked and priced on an equities desk.',
+L:`<p>The equities floor splits into <b>cash</b> (high-touch sales-trading, low-touch electronic, program trading), <b>derivatives</b> (options, swaps, structured products), <b>prime services</b> (financing and lending to hedge funds), and <b>delta one</b> (futures, ETFs, swaps that move one-for-one with the underlying).</p>
+<h3>Orders and benchmarks</h3>
+<ul><li><b>Market</b> order: fills now at the best price, paying the spread. <b>Limit</b>: fills only at your price or better.</li>
+<li><b>VWAP</b>: execute to match the volume-weighted average price of the day; the standard benchmark for large orders.</li>
+<li><b>TWAP</b>: spread evenly through time. <b>POV</b>: participate as a % of volume (e.g. 10%).</li>
+<li><b>Implementation shortfall</b>: performance measured against the price when the decision was made.</li>
+<li><b>MOC / LOC</b>: on-close orders; NYSE takes them until 3:50pm ET. The closing auction is often the day's biggest liquidity event, especially on index rebalance days.</li></ul>
+<h3>Blocks and risk prices</h3>
+<p>A client wants to sell 2mm shares, 40% of average daily volume (ADV). Working it as agent could take days and leak information. A <b>risk bid</b> gives certainty: the desk bids, say, 2.5% below last, buys the block, then distributes it. Pricing a risk bid means estimating impact (size as % of ADV), volatility (how much it can move while you hold it), and who the natural buyers are. Bigger size, higher vol, less liquidity → wider discount.</p>
+<h3>Index and ETF flow</h3>
+<p>Index rebalances (S&amp;P quarterly, Russell annual reconstitution) force predictable buying and selling. ETF market makers <b>create</b> and <b>redeem</b> shares against the underlying basket, which keeps ETF prices close to net asset value.</p>`,
+T:[['ADV','Average daily volume'],['VWAP','Volume-weighted average price benchmark'],['MOC','Market-on-close order'],['Program trade','Executing a basket of stocks at once'],['Delta one','Products with linear exposure to the underlying'],['Prime brokerage','Financing, leverage and stock lending for funds']],
+D:'Pick a stock. Look up its ADV and 30-day volatility. If a client asked you for a risk bid on 25% of ADV, what discount would you ask for and why? Write two sentences.',
+Q:[{q:'A client order is benchmarked to VWAP. The trader aims to:',o:['Fill at the open','Match the volume-weighted average price of the period','Fill only at the close','Beat the high of the day'],c:1,x:'VWAP is the standard execution benchmark for large orders.'},
+{q:'All else equal, a risk bid should be wider when:',o:['The stock is more liquid','Volatility is lower','The block is a larger share of ADV','The client is larger'],c:2,x:'More size vs liquidity means more impact and longer holding risk.'},
+{q:'The NYSE cut-off for market-on-close orders is:',o:['3:00pm','3:50pm','4:00pm','4:30pm'],c:1,x:'MOC/LOC entries close at 3:50pm ET; the auction prints at 4:00.'}]},
+/* 5 */{p:1,wk:'Week 5',t:'Rates: Treasuries, the curve and the Fed',goal:'Read the yield curve, price a bond, and talk in DV01.',
+L:`<p>Rates is the biggest and most macro-driven part of FICC. The core products are government bonds (US Treasuries), interest rate futures, and <b>swaps</b> (exchanging fixed for floating, now referenced to SOFR).</p>
+<h3>Price and yield</h3>
+<p>Bond prices and yields move inversely. A bond's <b>yield to maturity</b> is the single discount rate that makes its cash flows equal its price. <b>Duration</b> measures sensitivity: modified duration 8 means a 1% yield rise cuts price about 8%. <b>Convexity</b> is the curvature: prices rise more than they fall for equal yield moves.</p>
+<h3>DV01: the unit of risk</h3>
+<p>Rates traders size everything in <b>DV01</b> (dollar value of a basis point). $10mm of a 10-year note with duration ~8.5 has a DV01 around $8,500: every bp move is $8,500 of P&amp;L. "I'm long 50k DV01 in 10s" tells the desk exactly your risk regardless of which bonds you hold. Use the Tools tab to compute it.</p>
+<h3>The curve</h3>
+<p>Plot yields from 3 months to 30 years. <b>Steepening</b>: long yields rise relative to short. <b>Flattening</b>: the reverse. An <b>inverted</b> curve (2s above 10s) has historically preceded recessions. <b>Bull steepener</b>: yields fall, front end falls more (often the market pricing Fed cuts). <b>Bear flattener</b>: yields rise, front end rises more (pricing hikes). Traders express curve views DV01-neutral, e.g. buy 2s / sell 10s sized so a parallel move doesn't matter.</p>
+<h3>The Fed</h3>
+<p>The FOMC meets eight times a year; the statement drops at 2:00pm ET with a press conference at 2:30. The front end (2-year) trades on expected Fed policy; the long end trades on growth, inflation, supply and term premium. Know the current Fed funds target range before every morning meeting.</p>`,
+T:[['DV01','P&L for a 1bp yield move'],['Duration','% price change per 1% yield change'],['2s10s','Spread between 10y and 2y yields'],['SOFR','Secured overnight rate; floating leg of USD swaps'],['Bull steepener','Yields fall, short end leads'],['On-the-run','The most recently issued Treasury of a maturity']],
+D:'Look up today\'s 2-year and 10-year Treasury yields. What is 2s10s in bp? Is the curve steeper or flatter than a month ago, and what would you say is driving it?',
+Q:[{q:'Yields rise. Bond prices:',o:['Rise','Fall','Unchanged','Depends on coupon only'],c:1,x:'Price and yield move inversely.'},
+{q:'You are long $20mm 10-year notes with DV01 of $850 per $1mm. Yields fall 6bp. P&L?',o:['+$102,000','−$102,000','+$17,000','+$5,100'],c:0,x:'DV01 = 20 × 850 = $17,000/bp; × 6bp = $102,000. Long bonds gain when yields fall.'},
+{q:'The market starts pricing rapid Fed cuts. The likely curve move is:',o:['Bear flattener','Bull steepener','Bear steepener','No change'],c:1,x:'Front-end yields drop most as the market prices cuts.'},
+{q:'A "2s10s flattener" trade, done DV01-neutral, profits when:',o:['All yields rise equally','The 10y−2y spread narrows','The 2y yield falls relative to the 10y','Volatility rises'],c:1,x:'Flattener = the spread narrows; parallel moves are hedged out.'}]},
+/* 6 */{p:1,wk:'Week 6',t:'FX: spot, forwards and carry',goal:'Quote currency pairs, convert pips to dollars, and understand carry.',
+L:`<p>FX is the largest, most liquid market in the world and trades 24 hours from Sunday evening (Sydney/Tokyo) to Friday 5pm New York. Flow concentrates in the <b>London–New York overlap</b> (8am–noon ET) and around the <b>4pm London fix</b>, a benchmark many investors trade at.</p>
+<h3>Quoting</h3>
+<p>A pair quotes the price of the <b>base</b> currency in the <b>quote</b> currency: EURUSD 1.0850 means €1 costs $1.0850. Nicknames: <b>cable</b> (GBPUSD), <b>fiber</b> (EURUSD), <b>aussie</b> (AUDUSD), <b>loonie</b> (USDCAD), <b>swissie</b> (USDCHF). For most pairs a pip is 0.0001; for yen pairs 0.01. Buying "1 EURUSD" on an FX desk means buying €1mm.</p>
+<h3>Forwards and carry</h3>
+<p>A forward is spot adjusted for the interest rate difference between the two currencies (<b>covered interest parity</b>). The difference, quoted in <b>forward points</b>, isn't a forecast: it's the cost of carrying the position. A <b>carry trade</b> borrows a low-yielding currency to own a high-yielding one, earning the rate differential until a risk-off shock unwinds it violently.</p>
+<h3>What moves FX</h3>
+<ul><li>Relative central-bank policy and rate differentials (the biggest driver).</li>
+<li>Growth and inflation surprises, especially US payrolls and CPI.</li>
+<li>Risk sentiment: in a sell-off, USD, JPY and CHF typically strengthen.</li>
+<li>Flows: corporate hedging, reserve managers, month-end and quarter-end rebalancing.</li></ul>`,
+T:[['Base / quote','EURUSD: EUR is base, USD is quote'],['Pip','0.0001 (0.01 for JPY pairs)'],['Cable','GBPUSD'],['Forward points','Spot-to-forward adjustment from rate differentials'],['Carry trade','Fund in low yielder, own high yielder'],['WM/R 4pm fix','London benchmark rate at 4pm']],
+D:'Write a three-line view on USDJPY for this week: the level, what US and Japanese rates are doing, and one event that could move it.',
+Q:[{q:'You sell 3mm GBPUSD at 1.2740 and buy back at 1.2705. P&L?',o:['+$10,500','−$10,500','+$3,500','+$105,000'],c:0,x:'Short makes 35 pips × $100 × 3 = $10,500.'},
+{q:'In a sudden risk-off sell-off, which currency typically strengthens?',o:['AUD','JPY','MXN','ZAR'],c:1,x:'JPY, CHF and USD are classic safe havens.'},
+{q:'Forward points mainly reflect:',o:['The market\'s forecast','Interest rate differentials','Option volatility','Trade balance'],c:1,x:'Covered interest parity; not a prediction.'}]},
+/* 7 */{p:1,wk:'Week 7',t:'Credit: spreads, IG, HY and CDS',goal:'Think about corporate bonds as a spread over Treasuries and price default risk.',
+L:`<p>Credit trades the risk that a company won't pay. A corporate bond's yield = the Treasury yield of similar maturity + a <b>credit spread</b>. Credit traders mostly trade and quote the <b>spread</b> (in bp), because the Treasury part can be hedged.</p>
+<h3>Investment grade vs high yield</h3>
+<p><b>Investment grade (IG)</b>: rated BBB−/Baa3 or higher. Quoted on spread, trades closely with rates. <b>High yield (HY)</b>: below that line. Quoted on price (cents on the dollar), trades more like equity. The <b>fallen angel</b> (downgrade from IG to HY) is a key event because many funds must sell.</p>
+<h3>CDS and indices</h3>
+<p>A <b>credit default swap</b> is insurance: the buyer pays a running premium (the spread) and receives compensation if the issuer defaults. Buying protection = short credit. The <b>CDX IG</b> and <b>CDX HY</b> indices (and iTraxx in Europe) are the liquid macro hedges; traders watch them as a real-time gauge of risk appetite.</p>
+<h3>How the desk works</h3>
+<p>Corporate bonds are thousands of separate issues and most trade rarely, so credit is a relationship and inventory business. Traders show <b>runs</b> (lists of bid/offer spreads on their axes) to clients each morning. Electronic venues and portfolio trading (pricing a whole list of bonds as one package) have grown fast. <b>Spread duration</b> and <b>CS01</b> (P&amp;L per 1bp of spread) are the risk units, the credit equivalent of DV01.</p>`,
+T:[['Credit spread','Yield over a matching Treasury'],['IG / HY','Investment grade / high yield'],['Fallen angel','Downgraded from IG to HY'],['CDS','Insurance-like contract on default'],['CS01','P&L per 1bp of credit spread'],['Run','A dealer\'s daily list of indicative levels']],
+D:'Pick one company with public bonds. Find its rating and roughly where its 10-year spread trades. Is it IG or HY? What would widen that spread?',
+Q:[{q:'You buy CDS protection on a company. You are effectively:',o:['Long credit','Short credit','Long equity','Flat'],c:1,x:'You profit if credit worsens or the company defaults.'},
+{q:'A bond downgraded from BBB− to BB+ is called:',o:['A rising star','A fallen angel','A zombie','On the run'],c:1,x:'It crossed from IG to HY, often forcing selling.'},
+{q:'Credit spreads widen sharply across the market. This usually signals:',o:['Rising risk appetite','Falling risk appetite','Lower Treasury yields only','Higher equity prices'],c:1,x:'Wider spreads mean investors demand more compensation for risk.'}]},
+/* 8 */{p:1,wk:'Week 7',t:'Options and volatility',goal:'Price an option intuitively, know the Greeks, and think in volatility.',
+L:`<p>A <b>call</b> gives the right to buy at the strike; a <b>put</b> the right to sell. Options traders don't really trade direction; they trade <b>volatility</b>: how much the underlying will move, whichever way.</p>
+<h3>The Greeks</h3>
+<ul><li><b>Delta</b>: price change per $1 in the underlying, and the hedge ratio. At-the-money ≈ 0.50.</li>
+<li><b>Gamma</b>: how fast delta changes. Long options = long gamma: you buy low and sell high as you re-hedge.</li>
+<li><b>Theta</b>: daily time decay. Long gamma costs theta; the core trade-off of the business.</li>
+<li><b>Vega</b>: P&amp;L per 1 point of implied vol.</li></ul>
+<h3>Implied vs realized</h3>
+<p>Implied vol is what the market charges; realized vol is what actually happens. A delta-hedged long option makes money if realized exceeds implied. Implied vol usually trades above realized (a risk premium), which is why systematically selling options earns small amounts most of the time and loses big occasionally.</p>
+<h3>Parity and shapes</h3>
+<p><b>Put-call parity</b>: call − put = spot − PV(strike). If it breaks, there's an arbitrage. The <b>skew</b>: equity puts usually trade at higher implied vol than calls, because investors pay for crash protection. The <b>term structure</b> shows implied vol by expiry; it spikes into events like earnings.</p>
+<h3>Quick pricing</h3>
+<p>ATM straddle ≈ 0.8 × S × σ × √T. Stock at 100, vol 25%, one month (T = 1/12): 0.8 × 100 × 0.25 × 0.289 ≈ $5.8. So the market expects about a ±5.8% move by expiry. Check it in the pricer.</p>`,
+T:[['Delta','Sensitivity to the underlying; hedge ratio'],['Gamma','Rate of change of delta'],['Theta','Time decay per day'],['Vega','Sensitivity to implied vol'],['Skew','Implied vol differs by strike'],['Straddle','Long call + long put, same strike']],
+D:'Find a stock reporting earnings in the next two weeks. Use the ATM straddle price to compute the move the market is pricing, then compare it with the stock\'s last four earnings moves.',
+Q:[{q:'An at-the-money call typically has a delta near:',o:['0','0.25','0.50','1.00'],c:2,x:'Roughly a 50/50 chance of finishing in the money.'},
+{q:'You are long options and delta-hedged. You make money if:',o:['Realized vol > implied vol paid','The stock is unchanged','Implied vol falls','Time passes with no movement'],c:0,x:'Long gamma pays when the stock moves more than priced.'},
+{q:'Stock 200, implied vol 32%, one week to expiry (≈1/52 year). ATM straddle ≈',o:['$1.8','$7.1','$16','$51'],c:1,x:'0.8 × 200 × 0.32 × √(1/52) ≈ 51.2 × 0.139 ≈ $7.1.'},
+{q:'Put-call parity links call − put to:',o:['Vega','Spot − PV(strike)','Implied vol','Dividends only'],c:1,x:'C − P = S − K·e^(−rT), adjusted for dividends.'}]},
+/* 9 */{p:2,wk:'Week 8',t:'Market making and inventory',goal:'Quote two-way prices, skew for inventory, and avoid adverse selection.',
+L:`<p>This is the heart of flow trading, and it's what the simulator in the Drills tab trains.</p>
+<h3>Where to put your price</h3>
+<p>Start from your best estimate of <b>fair value</b>: the screen, recent prints, related products (futures, ETFs, peers). Your spread compensates you for three things: <b>adverse selection</b> (the client may know more than you), <b>inventory risk</b> (the market moves while you hold the position), and <b>hedging cost</b> (crossing the street's spread to get out).</p>
+<h3>Skewing</h3>
+<p>If you're already long, you want sellers to go elsewhere and buyers to come to you. So <b>skew down</b>: lower both bid and offer. You stay competitive on the side that reduces risk and uncompetitive on the side that adds to it. Width tells clients how much risk you'll take; skew tells them which side you want.</p>
+<h3>Reading the client</h3>
+<p>Is this a client who's usually right in the short term (a fast hedge fund) or a natural, uninformed flow (a pension rebalancing)? Desks widen for "toxic" flow and tighten for good flow. After a trade, watch whether the market moves against you: that's your <b>markout</b>, and it's how desks measure flow quality.</p>
+<h3>Managing the book</h3>
+<ul><li>Hedge fast when the position is large or the risk is news-driven; be patient when it's natural flow in a quiet market.</li>
+<li>Never let one trade threaten your <b>limit</b>. Breaching a limit is a conversation with your manager and risk, not a P&amp;L number.</li>
+<li>Your P&amp;L has two parts: <b>spread capture</b> (good) and <b>position P&amp;L</b> (luck unless you had a view). Know which one you made today.</li></ul>`,
+T:[['Adverse selection','Trading with someone who knows more'],['Skew','Shifting both sides to attract one direction'],['Markout','Price move after your trade; flow quality'],['Inventory risk','Exposure while holding a position'],['Street','The rest of the market\'s prices']],
+D:'Play five sessions of the simulator. After each, write one line: what was your spread capture vs position P&L, and when did you get picked off?',
+Q:[{q:'You are long 40k shares, near your limit. A client asks for a two-way. You should:',o:['Skew both prices lower','Skew both prices higher','Quote very tight and centred','Refuse to quote'],c:0,x:'Lower prices attract buyers and discourage sellers, reducing your long.'},
+{q:'You trade with a client and the price immediately moves 0.30 against you. This is:',o:['Positive markout','Adverse selection','Spread capture','Convexity'],c:1,x:'The client likely had better information.'},
+{q:'Widening your spread mainly protects against:',o:['Interest rates','Informed flow and inventory risk','Settlement failure','Dividends'],c:1,x:'Spread is compensation for risk you can\'t avoid.'}]},
+/* 10 */{p:2,wk:'Week 9',t:'Risk management and P&L',goal:'Speak the language of limits, VaR and P&L attribution, and size trades properly.',
+L:`<p>The first job of a trader is to <b>stay in the game</b>. Desks blow up from one oversized position, not from many small losses.</p>
+<h3>Limits</h3>
+<p>Every desk has limits set by market risk: notional, DV01/delta, vega, concentration in one name, and a <b>stop-loss</b> or drawdown trigger. They're hard lines. Approaching one, you tell your desk head before you're asked.</p>
+<h3>Value at Risk</h3>
+<p>A 1-day 99% <b>VaR</b> of $2mm means: on 99% of days, losses should be smaller than $2mm. It says nothing about how bad the other 1% can be, which is why desks also run <b>stress tests</b> (e.g. "rates +100bp, equities −20%") and <b>expected shortfall</b> (the average loss in that tail).</p>
+<h3>P&amp;L explain</h3>
+<p>Every evening product control asks you to explain your P&amp;L. Break it into: <b>new trades</b> (spread captured on today's client flow), <b>position</b> (yesterday's book × today's market move), <b>carry/theta</b>, and <b>fees/other</b>. If you can't explain a number, something is wrong: a booking error, a bad mark, a risk you didn't know you had.</p>
+<h3>Sizing and discipline</h3>
+<ul><li>Size from the stop: position = risk you'll accept ÷ distance to stop.</li>
+<li>Decide the exit before the entry. Write it down.</li>
+<li>Cut losers, don't add to them. "Averaging down" is how small losses become desk-ending ones.</li>
+<li>Look at correlated positions as one risk. Long tech stocks plus long Nasdaq futures is one bet.</li></ul>`,
+T:[['VaR','Loss threshold not exceeded at a given confidence'],['Expected shortfall','Average loss beyond VaR'],['Stress test','P&L under a defined shock scenario'],['P&L explain','Daily attribution of P&L to its causes'],['Drawdown','Decline from peak P&L']],
+D:'Use the Position sizing tool for three hypothetical trades. Then write the P&L explain for one day of your simulator session: spread capture vs position move.',
+Q:[{q:'A 1-day 95% VaR of $1mm means:',o:['You can\'t lose more than $1mm','On about 1 day in 20 losses exceed $1mm','Average daily loss is $1mm','Your limit is $1mm'],c:1,x:'5% of days, i.e. roughly one in 20, exceed it.'},
+{q:'You risk $5,000 on a trade with entry 80 and stop 78. Position size?',o:['250 shares','2,500 shares','5,000 shares','400 shares'],c:1,x:'$5,000 ÷ $2 per share = 2,500 shares.'},
+{q:'You\'re long and the position is down past your stop. Best practice:',o:['Add to lower your average','Exit as planned','Widen the stop','Wait for the close'],c:1,x:'Discipline: the stop was decided when you were thinking clearly.'}]},
+/* 11 */{p:2,wk:'Week 10',t:'Macro, data and the morning meeting',goal:'Turn the economic calendar and the news into a view and a trade idea.',
+L:`<p>Every desk day starts with the <b>morning meeting</b> (often 7:00–7:30am): overnight moves, today's events, positions and axes, and trade ideas. Analysts are expected to know the numbers cold and, eventually, to present.</p>
+<h3>The calendar that moves markets</h3>
+<ul><li><b>Nonfarm payrolls</b> (employment report): usually first Friday, 8:30am ET. The single biggest regular macro release.</li>
+<li><b>CPI</b> (inflation): mid-month, 8:30am ET. Core CPI drives Fed expectations.</li>
+<li><b>FOMC</b>: eight meetings a year, 2:00pm statement, 2:30 press conference; minutes three weeks later.</li>
+<li><b>GDP</b>, <b>retail sales</b>, <b>ISM/PMIs</b>, <b>jobless claims</b> (Thursdays, 8:30am).</li>
+<li><b>Earnings season</b>: four times a year, starting with the big banks.</li></ul>
+<h3>Surprise, not level</h3>
+<p>Markets move on the <b>surprise vs consensus</b>, not the number itself. Payrolls of +250k against a +150k consensus is a strong surprise: yields up, USD up, often equities mixed. Know the consensus before the print, and decide in advance what you'd do with a beat or a miss.</p>
+<h3>Pitching a trade idea</h3>
+<p>Use this structure, in under 60 seconds: <b>1. The trade</b> (buy X / sell Y, size in risk terms). <b>2. The thesis</b> (why it's mispriced). <b>3. The catalyst</b> (what makes it move, and when). <b>4. The levels</b> (entry, target, stop). <b>5. The risk</b> (what proves you wrong). If you can't fill in the catalyst and the stop, it isn't a trade, it's an opinion.</p>`,
+T:[['NFP','Nonfarm payrolls, monthly jobs report'],['Consensus','Median economist forecast'],['Surprise','Actual minus consensus'],['Catalyst','Event that makes a thesis pay'],['Risk-on / risk-off','Broad appetite for or flight from risk']],
+D:'Fill in the morning note in the Daily routine tab every day this week. On Friday, pitch one trade using the five-part structure out loud, timed.',
+Q:[{q:'CPI comes in exactly at consensus. The market reaction is most likely:',o:['Huge rally','Huge sell-off','Muted, since nothing was surprising','Unpredictable by design'],c:2,x:'Prices already reflected the consensus.'},
+{q:'A strong upside payrolls surprise typically pushes 2-year Treasury yields:',o:['Up','Down','Unchanged','Negative'],c:0,x:'Stronger jobs reduce expected cuts or raise expected hikes.'},
+{q:'Which is not part of a complete trade pitch?',o:['Catalyst','Stop level','Thesis','Your gut feeling about the CEO\'s haircut'],c:3,x:'Trade, thesis, catalyst, levels, risk.'}]},
+/* 12 */{p:3,wk:'Week 11',t:'Compliance and conduct',goal:'Know the rules that end careers, and how the floor enforces them.',
+L:`<p>Every line on a trading floor is recorded, every chat is archived, and surveillance software reads them. Conduct failures end careers faster than losses do.</p>
+<h3>The red lines</h3>
+<ul><li><b>Insider trading / MNPI</b>: trading on, or passing on, material non-public information. If you hear something you shouldn't, stop and call compliance.</li>
+<li><b>Front-running</b>: trading ahead of a client's order for the bank's or your own benefit.</li>
+<li><b>Spoofing / layering</b>: placing orders you intend to cancel to move the price. Illegal under US law (Dodd-Frank) and prosecuted.</li>
+<li><b>Market manipulation</b>: e.g. trying to move a benchmark fix or a closing price.</li>
+<li><b>Off-channel communications</b>: discussing business on personal phones or apps. US regulators have fined banks very heavily for this. Use only approved channels.</li></ul>
+<h3>Walls and the private side</h3>
+<p><b>Information barriers</b> separate the public side (sales, trading, research) from the private side (investment banking, M&amp;A). Bankers may "wall-cross" a trader to sound out demand for a deal; once crossed, that trader is restricted. Names on the <b>restricted list</b> can't be traded or solicited.</p>
+<h3>Personal account dealing</h3>
+<p>Your own trading is pre-cleared, usually with minimum holding periods (often 30 days or more) and restrictions on names your desk trades. Assume you won't trade actively for yourself.</p>
+<h3>Best execution and fair dealing</h3>
+<p>Clients are owed fair treatment: no misleading statements about where the market is, honest handling of orders, and disclosure of conflicts.</p>`,
+T:[['MNPI','Material non-public information'],['Front-running','Trading ahead of a client order'],['Spoofing','Orders placed with intent to cancel'],['Wall-crossing','Bringing a public-side person over the wall'],['Restricted list','Names that can\'t be traded'],['PA dealing','Personal account trading rules']],
+D:'Write down three situations from your own life or work where you held confidential information. How would each map onto the wall-crossing rules?',
+Q:[{q:'You see a large client buy order coming and buy the stock first in your account. This is:',o:['Smart trading','Front-running','Market making','Hedging'],c:1,x:'Illegal and a firing offence.'},
+{q:'A friend in M&A hints a company will be acquired. You should:',o:['Buy calls','Tell your desk','Not trade, and report it to compliance','Wait a day then trade'],c:2,x:'That\'s MNPI. Don\'t trade, don\'t pass it on, escalate.'},
+{q:'Placing large orders you plan to cancel to push the price is:',o:['Layering / spoofing','Iceberg orders','Block trading','Best execution'],c:0,x:'Prosecuted as market manipulation.'}]},
+/* 13 */{p:3,wk:'Week 12',t:'Being a great analyst',goal:'Know what juniors are judged on and how to earn more responsibility.',
+L:`<p>In your first year nobody expects you to make money. They expect you to be <b>reliable</b>, <b>fast</b>, <b>accurate</b>, and to make the senior traders' lives easier. Do that and you'll be handed risk.</p>
+<h3>What you'll actually do</h3>
+<ul><li>Morning: build the runs and the morning sheet, update levels, prep for the meeting.</li>
+<li>During the day: answer client and sales questions, book trades accurately, track positions, check fills, pull data.</li>
+<li>After the close: P&amp;L check and explain, trade breaks with operations, update models and spreadsheets.</li>
+<li>Learn by shadowing. Write down every term you don't know and look it up that night.</li></ul>
+<h3>Habits of the analysts who get a seat</h3>
+<ul><li><b>Never be wrong twice.</b> Mistakes happen; repeating one is what gets noticed.</li>
+<li><b>Own errors immediately.</b> A trade booked wrong costs more every minute it's hidden.</li>
+<li><b>Read the room.</b> Don't ask questions in the middle of a busy market; save them for after the close.</li>
+<li><b>Have a view.</b> When asked "what do you think?", answer with a number and a reason, then listen to why you're wrong.</li>
+<li><b>Know the numbers before you walk in</b>: futures, the 10-year yield, oil, EURUSD, USDJPY, VIX, and the day's events.</li></ul>
+<h3>Graduation</h3>
+<p>You've completed the program when you can: price two-ways in the simulator and finish positive consistently, score 50+ on the math drill, pass every quiz, and give a 60-second market wrap and trade pitch without notes. That's roughly where a strong analyst sits before taking small risk.</p>`,
+T:[['Trade break','Mismatch between your booking and the counterparty\'s'],['Morning sheet','Levels and events prepped before the meeting'],['Market wrap','Spoken summary of what moved and why'],['Shadowing','Learning by sitting with a senior trader']],
+D:'Record yourself giving a 60-second market wrap of yesterday: equities, rates, FX, commodities, one headline, one thing to watch today. Repeat daily until it\'s smooth.',
+Q:[{q:'You notice you booked a trade at the wrong price an hour ago. You should:',o:['Fix it quietly at end of day','Tell your trader and operations now','Wait to see if anyone notices','Offset it with another trade'],c:1,x:'Hidden errors compound; owning them fast builds trust.'},
+{q:'A senior trader asks your view on oil. Best answer:',o:['"I don\'t know"','A level, a direction, and a reason','A long history lesson','"Whatever you think"'],c:1,x:'Have a view, be concise, be open to being wrong.'},
+{q:'The market is moving fast and the desk is busy. You have a question. You should:',o:['Ask immediately','Write it down and ask after the close','Message the client','Leave early'],c:1,x:'Respect the flow of the day.'}]},
+/* 14 */{p:3,wk:'Week 12',t:'Final assessment: the desk test',goal:'Prove you\'re ready for a seat, across every product.',
+L:`<p>This is the end-of-training test, combining everything. Before you start, do one full simulator session and one math drill, and write today's morning note. Then take the quiz without looking back at the lessons.</p>
+<p>If you pass with 80%+, and your best scores meet the bar on the <b>Your desk</b> tab, you've done what this program can teach. The next step is market exposure: paper-trade a small portfolio across asset classes for a month, using the sizing rules from week 9, and write the P&amp;L explain every evening.</p>`,
+T:[],
+D:'Give your 60-second market wrap and one trade pitch, recorded. Listen back and grade yourself on clarity, numbers, and whether the stop and catalyst were clear.',
+Q:[{q:'You quote "45 at 50" in 10 up. The client says "mine for 10". You have:',o:['Bought 10 at .45','Sold 10 at .50','Bought 10 at .50','Sold 10 at .45'],c:1,x:'"Mine" means the client buys at your offer, so you sell at .50.'},
+{q:'Long $5mm of a bond with DV01 $900 per $1mm. Yields +8bp. P&L?',o:['+$36,000','−$36,000','−$4,500','−$7,200'],c:1,x:'5 × 900 × 8 = $36,000; long bonds lose when yields rise.'},
+{q:'Stock 50, vol 40%. A typical one-day move is about:',o:['$0.50','$1.25','$2.50','$20'],c:1,x:'40% / 16 = 2.5% of 50 = $1.25.'},
+{q:'You\'re short 45k shares in the sim with a 50k limit. To reduce risk you:',o:['Skew your quotes higher','Skew lower','Quote wider and centred','Stop quoting'],c:0,x:'Higher prices attract sellers to you so you buy back your short.'},
+{q:'Buying CDS protection on a company makes money when:',o:['Its spread tightens','Its spread widens or it defaults','Treasury yields fall','Its stock rises'],c:1,x:'Protection buyer is short credit.'},
+{q:'A colleague suggests discussing a client trade on a personal messaging app. You:',o:['Agree, it\'s faster','Decline; use approved, recorded channels','Use it only for small trades','Delete the messages after'],c:1,x:'Off-channel communications have drawn very large regulatory fines.'}]}
+];
+
+/* ---------------- views / routing ---------------- */
+const VIEWS=['desk','curriculum','drills','tools','routine','library','module'];
+let curMod=0;
+function route(){
+  let h=location.hash.slice(1)||'desk';
+  let m=/^module-(\d+)$/.exec(h);
+  if(m&&M[m[1]-1]){curMod=m[1]-1;h='module';renderModule()}
+  if(!VIEWS.includes(h))h='desk';
+  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===h));
+  document.querySelectorAll('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);if(t===h||(h==='module'&&t==='curriculum'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='desk')renderDesk();
+  if(h==='curriculum')renderCur();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------------- desk ---------------- */
+function nextMod(){const i=M.findIndex((m,k)=>!S.done[k]);return i<0?M.length-1:i}
+function renderDesk(){
+  const n=Object.keys(S.done).length;
+  const sc=Object.values(S.scores);
+  $('kMods').textContent=n+'/'+M.length;
+  $('kQuiz').textContent=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':'–';
+  $('kMath').textContent=S.bestMath||'–';
+  const p=$('kPnl');p.textContent=S.bestPnl==null?'–':fmt$(S.bestPnl);p.className='big '+(S.bestPnl>0?'up':S.bestPnl<0?'dn':'');
+  $('phaseBars').innerHTML=PHASES.map((ph,i)=>{const ms=M.map((m,k)=>[m,k]).filter(([m])=>m.p===i);const d=ms.filter(([,k])=>S.done[k]).length;
+    return `<div class="phase"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${ph.n}</b><span class="small mut">${ph.w} · ${d}/${ms.length}</span></div><p class="small mut" style="margin:2px 0 6px">${ph.d}</p><div class="bar"><i style="width:${d/ms.length*100}%"></i></div></div>`}).join('');
+  const R=[[n===M.length,'All 14 modules passed'],[S.bestMath>=50,'Math drill score of 50+'],[S.bestPnl>0,'A profitable simulator session'],[(S.note||'').length>400,'A morning note written']];
+  $('ready').innerHTML=R.map(([ok,t])=>`<div class="book"><span>${t}</span><span class="${ok?'up':'mut'}">${ok?'Done':'Not yet'}</span></div>`).join('');
+  $('goNext').textContent='Continue: '+M[nextMod()].t;
+}
+$('goNext').onclick=()=>location.hash='module-'+(nextMod()+1);
+$('goSim').onclick=()=>{location.hash='drills';setTimeout(()=>$('sim').scrollIntoView(),50)};
+
+/* ---------------- curriculum ---------------- */
+function renderCur(){
+  $('curList').innerHTML=PHASES.map((ph,i)=>`<div class="phase"><h3 style="margin-top:22px">${ph.n} <span class="mut small" style="font-family:Inter;font-weight:400">${ph.w}</span></h3><div class="mods">${M.map((m,k)=>m.p!==i?'':`<a class="mod" href="#module-${k+1}"><span class="wk">${m.wk}</span><span><b>${k+1}. ${m.t}</b><br><span class="small mut">${m.goal}</span></span><span class="tag${S.done[k]?' done':''}">${S.done[k]?'Passed '+S.scores[k]+'%':S.scores[k]!=null?'Last '+S.scores[k]+'%':'Not started'}</span></a>`).join('')}</div></div>`).join('');
+}
+
+/* ---------------- module ---------------- */
+let ans=[];
+function renderModule(){
+  const m=M[curMod],k=curMod;ans=m.Q.map(()=>null);
+  $('modBody').innerHTML=`<p class="small"><a href="#curriculum">Curriculum</a> / ${PHASES[m.p].n}</p>
+  <div class="two"><div class="lesson"><p class="wk mut" style="margin:0">${m.wk} · Module ${k+1} of ${M.length}</p><h2>${m.t}</h2><p><b>Goal:</b> ${m.goal}</p>${m.L}</div>
+  <div>${m.T.length?`<div class="panel"><h3>Key terms</h3><div class="terms">${m.T.map(([a,b])=>`<div><b>${a}</b><span class="small">${b}</span></div>`).join('')}</div></div>`:''}
+  <div class="box" style="margin-top:16px"><h3>Desk task</h3><p class="small" style="margin:0">${m.D}</p></div>
+  <div class="box" style="margin-top:16px" id="quiz"><h3>Quiz</h3>${m.Q.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div class="why"></div></div>`).join('')}<div id="qRes" class="small"></div></div>
+  <div class="row" style="margin-top:16px;justify-content:space-between">${k>0?`<a class="btn ghost" style="text-decoration:none;background:transparent;color:var(--cot);border:1px solid var(--line)" href="#module-${k}">Previous</a>`:'<span></span>'}${k<M.length-1?`<a class="btn" style="text-decoration:none" href="#module-${k+2}">Next module</a>`:''}</div></div></div>`;
+  $('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const qd=b.closest('.q'),i=+qd.dataset.i,j=+b.dataset.j,q=m.Q[i];if(ans[i]!=null)return;ans[i]=j;
+    qd.querySelectorAll('.opt').forEach((x,jj)=>{x.disabled=true;if(jj===q.c)x.classList.add('right');else if(jj===j)x.classList.add('wrong')});
+    qd.querySelector('.why').textContent=(j===q.c?'Correct. ':'Not quite. ')+q.x;
+    if(ans.every(a=>a!=null)){const s=Math.round(ans.filter((a,ii)=>a===m.Q[ii].c).length/m.Q.length*100);S.scores[k]=s;if(s>=80)S.done[k]=1;save();
+      $('qRes').innerHTML=`<p style="margin-top:8px"><b class="${s>=80?'up':'dn'}">${s}%</b> · ${s>=80?'Module passed.':'Below 80%. Reread the lesson and retake.'} <button class="ghost" id="retake" style="margin-left:8px">Retake</button></p>`;
+      $('retake').onclick=()=>{renderModule();$('quiz').scrollIntoView()}}};
+}
+
+/* ---------------- math drill ---------------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GEN=[
+ ()=>{const a=R(12,99),b=R(3,9);return[`${a} × ${b}`,a*b]},
+ ()=>{const a=R(11,39),b=R(11,29);return[`${a} × ${b}`,a*b]},
+ ()=>{const p=pick([5,10,15,20,25,30,40,75]),b=R(4,60)*10;return[`${p}% of ${b}`,p*b/100]},
+ ()=>{const a=R(300,520),d=R(-40,40)||7;return[`Yield ${(a/100).toFixed(2)}% → ${((a+d)/100).toFixed(2)}%. Change in bp?`,d]},
+ ()=>{const q=R(1,9)*1000,e=R(2000,9000)/100,d=R(-150,150)/100||.25;return[`Long ${q.toLocaleString()} @ ${e.toFixed(2)}, now ${(e+d).toFixed(2)}. P&L ($)?`,Math.round(q*d)]},
+ ()=>{const f=pick([[1,8],[3,8],[5,8],[7,8],[1,16],[3,16],[5,16],[7,16],[3,4],[1,32]]);return[`${f[0]}/${f[1]} as a decimal`,f[0]/f[1]]},
+ ()=>{const h=R(95,104),t=pick([4,8,12,16,20,24,28]);return[`Treasury ${h}-${String(t).padStart(2,'0')} in decimal`,h+t/32]},
+ ()=>{const n=R(1,9),p=R(5,40),s=pick([1,-1]),b=R(10500,11200)/10000;return[`${s>0?'Long':'Short'} ${n}mm EURUSD @ ${b.toFixed(4)}, now ${(b+p/10000).toFixed(4)}. P&L ($)?`,s*n*p*100]},
+ ()=>{const b=R(3,12),a=b*R(6,19);return[`${a} ÷ ${b}`,a/b]},
+ ()=>{const v=pick([16,24,32,40,48,64,80]);return[`Implied vol ${v}%. Typical daily move (%)?`,v/16]}
+];
+let mT=null,mLeft=0,mCur=null,mScore=0,mMiss=[];
+function mNext(){const[q,a]=pick(GEN)();mCur={q,a};$('mQ').textContent=q;$('mA').value=''}
+function mEnd(){clearInterval(mT);mT=null;$('mA').disabled=true;$('mSkip').disabled=true;$('mStart').disabled=false;$('mStart').textContent='Go again';
+  $('mQ').textContent=`Time. ${mScore} correct.`;if(mScore>(S.bestMath||0)){S.bestMath=mScore;save();$('mQ').textContent+=' New best.'}
+  $('mMiss').innerHTML=mMiss.length?'<b>Skipped:</b><br>'+mMiss.slice(-6).map(x=>`${esc(x.q)} = <b>${+x.a.toFixed(4)}</b>`).join('<br>'):''}
+$('mStart').onclick=()=>{mScore=0;mMiss=[];mLeft=120;$('mScore').textContent=0;$('mTime').textContent='120s';$('mMiss').innerHTML='';$('mStart').disabled=true;$('mA').disabled=false;$('mSkip').disabled=false;mNext();$('mA').focus();
+  mT=setInterval(()=>{mLeft--;$('mTime').textContent=mLeft+'s';if(mLeft<=0)mEnd()},1000)};
+$('mA').addEventListener('input',()=>{if(!mCur)return;const v=parseFloat($('mA').value.replace(/[,$\s]/g,''));if(isNaN(v))return;
+  if(Math.abs(v-mCur.a)<=Math.max(1e-6,Math.abs(mCur.a)*1e-6)+(Number.isInteger(mCur.a)?0:5e-4)){mScore++;$('mScore').textContent=mScore;mNext()}});
+$('mSkip').onclick=()=>{mMiss.push(mCur);mNext();$('mA').focus()};
+
+/* ---------------- flashcards ---------------- */
+const FC=[['"Where are you in 5 Apple?"','Asking for your two-way price in 5,000 (or 5 lots of) Apple shares.'],['"Mine, 10!"','I buy 10 at your offer.'],['"Yours."','I sell to you at your bid.'],['"I\'m out."','My price is withdrawn; you can\'t trade on it.'],['"Choice at 25."','Bid and offer are both 25; you pick the side.'],['"Cable\'s through the figure."','GBPUSD has broken through a round-number level, e.g. 1.2700.'],['"Ten up."','10 on both the bid and the offer.'],['"Give me a risk price."','Quote a guaranteed price for the whole block; the bank takes the risk.'],['"We\'re axed to sell."','The desk has real interest to sell this name, probably long inventory.'],['"Work it to VWAP."','Execute the order over the day, benchmarked to volume-weighted price.'],['"It\'s indic."','Indicative, reference only, not a tradeable price.'],['"Done."','The trade is confirmed and binding.'],['"Bid without."','The bid stands but there\'s no offer.'],['"Lift him."','Buy at his offer, aggressively.'],['"Hit it."','Sell at the bid.'],['"A yard of yen."','One billion yen.'],['"Tens are 3 cheaper."','The 10-year Treasury is 3bp higher in yield (lower in price).'],['"What\'s the print?"','What price did that trade go through at, or what was the data release?'],['"Flat into the number."','Hold no position ahead of the data release.'],['"Give me a level."','What price or yield is it trading at right now?']];
+let fI=-1;
+function fNext(){let i;do{i=R(0,FC.length-1)}while(i===fI&&FC.length>1);fI=i;$('fQ').textContent=FC[i][0];$('fA').textContent=''}
+$('fShow').onclick=()=>$('fA').textContent=FC[fI][1];$('fNext').onclick=fNext;fNext();
+
+/* ---------------- market-making sim ---------------- */
+const NEWS=[['Peer reports strong quarter, raises guidance.',1],['Sector downgrade from a major broker.',-1],['Rumour of a large seller in the name.',-1],['Activist investor discloses a stake.',1],['CEO departs unexpectedly.',-1],['Index inclusion announced for next month.',1]];
+const CLIENTS=['Pension fund','Long-only asset manager','Quant hedge fund','Macro hedge fund','Retail aggregator','Insurance company','Event-driven fund'];
+let G=null;
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const r2=x=>Math.round(x*100)/100;
+function simPnl(){return(G.cash+G.pos*G.V)*1000}
+function simShow(){$('sMid').textContent=G.mid.toFixed(2);const ps=$('sPos');ps.textContent=(G.pos>0?'+':'')+G.pos+'k';ps.className=Math.abs(G.pos)>50?'dn':'';
+  const p=simPnl(),e=$('sPnl');e.textContent=fmt$(p);e.className=p>0?'up':p<0?'dn':''}
+function simCall(){
+  G.n++;G.size=pick([5,5,10,10,10,15,25]);G.client=pick(CLIENTS);
+  G.shock=0;G.news=null;
+  if(Math.random()<.22){const nw=pick(NEWS);G.news=nw[0];G.shock=nw[1]*(0.4+Math.random()*0.8)}
+  G.inf=Math.random()<(G.news?.6:.3);
+  G.mid=r2(G.V+gauss()*0.08);
+  simShow();
+  $('sChat').innerHTML=`${G.news?`<div class="small" style="margin-bottom:6px"><b>Headline:</b> ${G.news}</div>`:''}<span class="who">${G.client}</span> (call ${G.n} of 20): "Where are you in ${G.size}k XYZ?"`;
+  $('sBid').value='';$('sAsk').value='';$('sBid').focus();
+}
+$('sStart').onclick=()=>{G={V:50,mid:50,pos:0,cash:0,n:0,picked:0,breach:0,cap:0};$('sBlot').tBodies[0].innerHTML='';
+  $('sQuote').disabled=false;$('sHedge').disabled=false;$('sStart').textContent='Restart';simCall()};
+$('sQuote').onclick=()=>{
+  if(!G)return;const b=parseFloat($('sBid').value),a=parseFloat($('sAsk').value);
+  if(isNaN(b)||isNaN(a)||b>=a){$('sChat').innerHTML+='<div class="small dn">Enter a bid below your offer.</div>';return}
+  const w=a-b,next=G.V+G.shock+gauss()*0.12;let side=0,msg;
+  if(w>0.40+1e-9){msg=`"${w.toFixed(2)} wide? That's not a market. We'll pass."`}
+  else if(G.inf){if(a<next-0.02)side=1;else if(b>next+0.02)side=-1}
+  else if(Math.random()<.75){const fair=G.mid;side=(a-fair)<(fair-b)?1:(fair-b)<(a-fair)?-1:pick([1,-1])}
+  if(side===1){G.pos-=G.size;G.cash+=G.size*a;G.cap+=G.size*(a-G.V);msg=msg||`"Mine, ${G.size}." You sold ${G.size}k at ${a.toFixed(2)}.`}
+  else if(side===-1){G.pos+=G.size;G.cash-=G.size*b;G.cap+=G.size*(G.V-b);msg=msg||`"Yours, ${G.size}." You bought ${G.size}k at ${b.toFixed(2)}.`}
+  else msg=msg||`"Thanks, we're good for now." No trade.`;
+  const before=G.V;G.V=next;
+  if(side&&G.inf&&Math.abs(next-before)>0.15)G.picked++;
+  if(Math.abs(G.pos)>50)G.breach++;
+  const p=simPnl();
+  $('sBlot').tBodies[0].insertAdjacentHTML('afterbegin',`<tr><td>${G.n}</td><td>${G.client}${G.news?' *':''}</td><td>${b.toFixed(2)} / ${a.toFixed(2)}</td><td>${side===1?'Sold '+G.size+'k':side===-1?'Bought '+G.size+'k':'–'}</td><td class="n">${G.pos}k</td><td class="n ${p>=0?'up':'dn'}">${fmt$(p)}</td></tr>`);
+  if(G.n>=20)return simEnd(msg);
+  const warn=Math.abs(G.pos)>50?'<div class="small dn"><b>Risk:</b> you\'re over your 50k limit. Flatten or skew hard.</div>':'';
+  simCall();$('sChat').insertAdjacentHTML('afterbegin',`<div class="small mut" style="margin-bottom:6px">Last: ${msg} Fair value moved ${(G.V-before>=0?'+':'')+(G.V-before).toFixed(2)}.</div>${warn}`);
+};
+$('sHedge').onclick=()=>{if(!G||!G.pos)return;const px=G.V-Math.sign(G.pos)*0.10;G.cash+=G.pos*px;
+  $('sBlot').tBodies[0].insertAdjacentHTML('afterbegin',`<tr><td>–</td><td>Street</td><td>–</td><td>${G.pos>0?'Sold':'Bought'} ${Math.abs(G.pos)}k @ ${px.toFixed(2)}</td><td class="n">0k</td><td class="n">${fmt$(G.cash*1000)}</td></tr>`);G.pos=0;simShow()};
+function simEnd(last){
+  const p=simPnl();$('sQuote').disabled=true;$('sHedge').disabled=true;$('sStart').textContent='New session';
+  const best=S.bestPnl==null||p>S.bestPnl;if(best){S.bestPnl=Math.round(p);save()}
+  simShow();
+  $('sChat').innerHTML=`<div class="small mut">Last: ${last}</div><b>Session over.</b> Final P&amp;L <b class="${p>=0?'up':'dn'}">${fmt$(p)}</b>${best?' (new best)':''}.<br>
+  <span class="small">Spread captured vs fair value at the time: <b>${fmt$(G.cap*1000)}</b>. Position and market moves: <b>${fmt$(p-G.cap*1000)}</b>. Times picked off by an informed client: <b>${G.picked}</b>. Rounds over limit: <b>${G.breach}</b>.<br>
+  ${G.breach?'Your risk manager would want a word. Skew sooner.':G.picked>2?'You got run over on news. Widen and skew when a headline hits.':p<0?'Tighter, centred quotes win flow; skew to work your position down.':'Good session. Now try to repeat it.'}</span>`;
+}
+
+/* ---------------- tools ---------------- */
+const num=id=>parseFloat($(id).value);
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const N=x=>.5*(1+erf(x/Math.SQRT2)),n=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function opt(){const S0=num('oS'),K=num('oK'),T=num('oT')/365,v=num('oV')/100,r=num('oR')/100;
+  if(![S0,K,T,v,r].every(isFinite)||S0<=0||K<=0||T<=0||v<=0){$('oOut').innerHTML='<tr><td>Enter positive values.</td></tr>';return}
+  const d1=(Math.log(S0/K)+(r+v*v/2)*T)/(v*Math.sqrt(T)),d2=d1-v*Math.sqrt(T),df=Math.exp(-r*T);
+  const c=S0*N(d1)-K*df*N(d2),p=K*df*N(-d2)-S0*N(-d1),g=n(d1)/(S0*v*Math.sqrt(T)),vg=S0*n(d1)*Math.sqrt(T)/100;
+  const tc=(-S0*n(d1)*v/(2*Math.sqrt(T))-r*K*df*N(d2))/365,tp=(-S0*n(d1)*v/(2*Math.sqrt(T))+r*K*df*N(-d2))/365;
+  const rows=[['Price',c.toFixed(3),p.toFixed(3)],['Delta',N(d1).toFixed(3),(N(d1)-1).toFixed(3)],['Gamma',g.toFixed(4),g.toFixed(4)],['Vega',vg.toFixed(3),vg.toFixed(3)],['Theta / day',tc.toFixed(3),tp.toFixed(3)]];
+  $('oOut').innerHTML='<thead><tr><th></th><th class="n">Call</th><th class="n">Put</th></tr></thead>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+`<tr><td>Straddle</td><td class="n" colspan="2">${(c+p).toFixed(2)} (±${((c+p)/S0*100).toFixed(1)}% move priced)</td></tr>`}
+function bprice(c,y,yrs){const k=Math.round(yrs*2),cp=c/2,yy=y/2;let pv=0;for(let i=1;i<=k;i++)pv+=cp/Math.pow(1+yy,i);return pv+100/Math.pow(1+yy,k)}
+function bond(){const c=num('bC'),y=num('bY')/100,yrs=num('bN'),F=num('bF');
+  if(![c,y,yrs,F].every(isFinite)||yrs<=0||y<=-0.5){$('bOut').innerHTML='<tr><td>Enter valid values.</td></tr>';return}
+  const P=bprice(c,y,yrs),up=bprice(c,y+1e-4,yrs),dn=bprice(c,y-1e-4,yrs),dv=(dn-up)/2,md=dv/P*1e4,cx=(up+dn-2*P)/(P*1e-8);
+  const ticks=P%1*32;
+  $('bOut').innerHTML=[['Price',P.toFixed(4)],['Price in 32nds',`${Math.floor(P)}-${ticks.toFixed(1).padStart(4,'0')}`],['Modified duration',md.toFixed(2)],['Convexity',cx.toFixed(1)],['DV01 per $1mm',fmt$(dv*1e4)],['DV01 on position',fmt$(dv*1e4*F)],['P&L if yields −10bp',fmt$((bprice(c,y-.001,yrs)-P)/100*F*1e6)],['P&L if yields +10bp',fmt$((bprice(c,y+.001,yrs)-P)/100*F*1e6)]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}
+function size(){const L=num('pL'),r=num('pR')/100,e=num('pE'),s=num('pS'),t=num('pT');
+  if(![L,r,e,s,t].every(isFinite)||e===s){$('pOut').innerHTML='<tr><td>Entry and stop must differ.</td></tr>';return}
+  const risk=L*r,per=Math.abs(e-s),q=Math.floor(risk/per),rr=Math.abs(t-e)/per,dir=s<e?'Long':'Short';
+  $('pOut').innerHTML=[['Direction',dir],['Dollar risk',fmt$(risk)],['Risk per share',per.toFixed(2)],['Position size',q.toLocaleString()+' shares'],['Notional',fmt$(q*e)],['Reward : risk',rr.toFixed(2)+' : 1'],['P&L at target',fmt$(q*Math.abs(t-e))]].map(r=>`<tr><td>${r[0]}</td><td class="n ${r[0]==='Reward : risk'&&rr<2?'dn':''}">${r[1]}</td></tr>`).join('')}
+['oS','oK','oT','oV','oR'].forEach(i=>$(i).addEventListener('input',opt));
+['bC','bY','bN','bF'].forEach(i=>$(i).addEventListener('input',bond));
+['pL','pR','pE','pS','pT'].forEach(i=>$(i).addEventListener('input',size));
+opt();bond();size();
+
+/* ---------------- routine ---------------- */
+const DAY=[['5:45','Wake, scan headlines','Overnight: Asia close, Europe open, US futures, any big news on positions.'],['6:30','At the desk','Update the morning sheet: futures, 2s and 10s, EURUSD, USDJPY, oil, gold, VIX. Read research and the overnight desk notes.'],['7:00','Morning meeting','Overnight recap, today\'s calendar, positions and axes, trade ideas. Analysts may present the wrap.'],['8:30','Data releases','Payrolls, CPI, claims, retail sales. Know the consensus and your reaction plan before the print.'],['9:30','The open','Busiest hour. Client orders, opening auction, fast markets. Listen, book accurately, stay quiet unless needed.'],['11:30','Midday','Lunch at the desk. Catch up on bookings, client follow-ups, questions you saved.'],['14:00','Afternoon session','FOMC days: statement at 2:00, press conference at 2:30. Positioning for the close.'],['15:50','Close prep','MOC imbalances published, closing auction orders in. Index rebalance days are huge.'],['16:00','The close','Final prints, marks, client fills confirmed.'],['16:30','P&L and breaks','P&L explain to product control, trade breaks with operations, update risk.'],['18:00','Review','Journal: what you learned, what you got wrong, one question for tomorrow. Read for 30 minutes.']];
+$('day').innerHTML=DAY.map(([t,b,e])=>`<div class="t">${t}</div><div class="e"><b>${b}</b><span class="small mut">${e}</span></div>`).join('');
+const TPL=`MORNING NOTE  ·  date:
+
+OVERNIGHT
+S&P futures:          Nasdaq futures:
+US 2y:       10y:       2s10s:     bp
+EURUSD:      USDJPY:    DXY:
+WTI oil:     Gold:      VIX:
+Asia / Europe:
+
+TODAY'S CALENDAR (ET, consensus vs prior)
+8:30
+10:00
+Earnings / Fed speakers:
+
+THE STORY IN ONE LINE
+
+
+TRADE IDEA
+Trade:
+Thesis:
+Catalyst:
+Entry / target / stop:
+What proves me wrong:
+
+YESTERDAY'S IDEA: right or wrong, and why
+`;
+$('note').value=S.note||TPL;
+$('note').addEventListener('input',()=>{S.note=$('note').value;save()});
+$('noteReset').onclick=()=>{$('note').value=TPL;S.note=TPL;save();$('noteMsg').textContent='Template restored.'};
+$('noteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('note').value);$('noteMsg').textContent='Copied.'}catch(e){$('note').select();$('noteMsg').textContent='Selected: press Ctrl/Cmd+C.'}};
+
+/* ---------------- library ---------------- */
+const BOOKS=[['Liar\'s Poker','Michael Lewis','The culture of a 1980s bond trading floor. Dated, but every trader has read it.','Week 1'],['Market Wizards','Jack Schwager','Interviews with great traders; the recurring theme is risk discipline.','Week 1'],['Trading and Exchanges','Larry Harris','The definitive guide to market microstructure: who trades, why, and how prices form.','Weeks 2–4'],['Fixed Income Securities','Bruce Tuckman','The rates desk\'s textbook: pricing, duration, curves, swaps.','Week 5'],['Stigum\'s Money Market','Marcia Stigum','How the funding and short-term rates markets actually work.','Week 5'],['Options, Futures, and Other Derivatives','John Hull','The standard derivatives reference.','Week 7'],['Option Volatility and Pricing','Sheldon Natenberg','Written for traders, not academics. How market makers think about vol.','Week 7'],['Reminiscences of a Stock Operator','Edwin Lefèvre','A century old and still the best book on trader psychology.','Week 9'],['Against the Gods','Peter Bernstein','The history of risk and probability. Makes VaR and EV intuitive.','Week 9'],['The Alchemy of Finance','George Soros','Reflexivity and macro thinking from one of the great macro traders.','Week 10']];
+$('books').tBodies[0].innerHTML=BOOKS.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`).join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#curList',M.map((m,k)=>({Module:(k+1)+'. '+m.t,Week:m.wk,Phase:PHASES[m.p].n,Goal:m.goal,'Desk task':m.D,Status:S.done[k]?'Passed':'Not passed'}))));
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#oS,#oK,#oT,#oV,#oR,#bC,#bY,#bN,#bF,#pL,#pR,#pE,#pS,#pT').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
